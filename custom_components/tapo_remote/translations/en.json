@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tapo account",
+        "description": "Your TP-Link / Tapo app login. Sensors are read from TP-Link's cloud (read-only), for hubs Home Assistant can't reach on the local network.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "mfa": {
+        "title": "Verification code",
+        "description": "TP-Link emailed you a verification code.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "sensors": {
+        "title": "Choose sensors",
+        "description": "Each chosen sensor becomes a device. Sensors your local TP-Link integration already has don't need to be added here.",
+        "data": {
+          "sensors": "Sensors"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to Tapo again",
+        "description": "The Tapo cloud rejected the saved login. If TP-Link emailed a code, enter it too.",
+        "data": {
+          "password": "Password",
+          "code": "Verification code (if emailed)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong email/password or code.",
+      "cannot_connect": "Could not reach the Tapo cloud.",
+      "mfa_sent": "TP-Link emailed a verification code: enter it and submit again."
+    },
+    "abort": {
+      "already_configured": "This Tapo account is already added.",
+      "no_sensors": "No Tapo hub sensors on this account.",
+      "reauth_successful": "Logged in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Sensors to add, and how often to read the Tapo cloud.",
+        "data": {
+          "sensors": "Sensors",
+          "scan_minutes": "Update interval (minutes)"
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Could not reach the Tapo cloud."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "domain": "tapo_remote",
+  "name": "Tapo Remote (cloud)",
+  "codeowners": [
+    "@zen29d"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/zen29d/ha-tapo-remote",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/zen29d/ha-tapo-remote/issues",
+  "loggers": [
+    "custom_components.tapo_remote"
+  ],
+  "requirements": [],
+  "version": "1.0.0"
+}
