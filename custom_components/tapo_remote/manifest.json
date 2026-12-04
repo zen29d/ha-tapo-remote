@@ -1,6 +1,9 @@
 {
   "domain": "tapo_remote",
   "name": "Tapo Remote (cloud)",
+  "categories": [
+    "sensors"
+  ],
   "codeowners": [
     "@zen29d"
   ],
