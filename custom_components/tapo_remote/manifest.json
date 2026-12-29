@@ -1,6 +1,6 @@
 {
   "domain": "tapo_remote",
-  "name": "Tapo Remote (cloud)",
+  "name": "Remote Tapo Hub",
   "categories": [
     "sensors"
   ],
@@ -16,5 +16,5 @@
     "custom_components.tapo_remote"
   ],
   "requirements": [],
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

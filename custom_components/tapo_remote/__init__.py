@@ -1,4 +1,4 @@
-"""Tapo Remote: Tapo hub sensors read from TP-Link's cloud (for hubs HA can't reach locally)."""
+"""Remote Tapo Hub: read remote hub sensors from TP-Link's cloud."""
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry

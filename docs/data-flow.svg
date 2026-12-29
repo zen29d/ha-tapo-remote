@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
-  <title id="title">Tapo Remote trust and data flow</title>
+  <title id="title">Remote Tapo Hub trust and data flow</title>
   <desc id="desc">Home Assistant loads credentials and session state from its config entry. The integration authenticates with the TP-Link account API, then reads device metadata and shadow state from the IoT app server. Entities receive the selected state. The remote hub reports to TP-Link cloud and has no direct connection to Home Assistant.</desc>
   <defs>
     <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
@@ -9,12 +9,12 @@
     </style>
   </defs>
   <rect class="bg" width="1400" height="760" rx="18"/>
-  <text class="title" x="55" y="52">Tapo Remote: trust and data flow</text>
+  <text class="title" x="55" y="52">Remote Tapo Hub: trust and data flow</text>
 
   <rect class="zone" x="40" y="90" width="535" height="620" rx="16"/>
   <text class="zone-title" x="70" y="125">HOME ASSISTANT HOST</text>
   <rect class="node" x="85" y="160" width="445" height="110" rx="12"/>
-  <text class="label" x="307" y="197" text-anchor="middle">Tapo Remote integration</text>
+  <text class="label" x="307" y="197" text-anchor="middle">Remote Tapo Hub integration</text>
   <text class="small" x="307" y="226" text-anchor="middle">Authentication, sensor selection and polling</text>
   <text class="small" x="307" y="249" text-anchor="middle">Read-only device operations after login</text>
 

@@ -1,4 +1,4 @@
-# Tapo Remote (cloud) for Home Assistant
+# Remote Tapo Hub for Home Assistant
 
 Read **TP-Link Tapo hub sensors** (H100/H200 children: T310/T315 temperature & humidity, T100 motion, T110 contact,
 T300 water leak) through **TP-Link's cloud**, for hubs that Home Assistant **can't reach on its local network**.
@@ -31,7 +31,7 @@ The protocol investigation behind this integration is documented in
 ### HACS
 
 1. HACS → ⋮ → **Custom repositories** → add `https://github.com/zen29d/ha-tapo-remote`, category **Integration**.
-2. Install **Tapo Remote (cloud)**, then restart Home Assistant.
+2. Install **Remote Tapo Hub**, then restart Home Assistant.
 
 ### Manual
 
@@ -39,7 +39,7 @@ Copy `custom_components/tapo_remote` into your `config/custom_components/` folde
 
 ## Set up
 
-1. **Settings → Devices & services → Add integration → Tapo Remote (cloud)**.
+1. **Settings → Devices & services → Add integration → Remote Tapo Hub**.
 2. Log in with your Tapo app email and password. If your account uses two-step verification, enter the code
    TP-Link emails you.
 3. Choose the sensors to add.
@@ -61,7 +61,7 @@ reported state** from TP-Link's IoT app server, which is the same data the Tapo 
 
 ## Trust and data flow
 
-![Tapo Remote trust and data flow](docs/data-flow.svg)
+![Remote Tapo Hub trust and data flow](docs/data-flow.svg)
 
 The integration crosses one external trust boundary: Home Assistant sends account requests and read-only state
 requests to TP-Link's cloud over TLS. It does not connect directly to the remote hub.
@@ -93,7 +93,7 @@ file before sharing it because temperature, humidity, motion, contact and leak s
 
 - **"Wrong email/password"**: use the Tapo app login (TP-Link ID). The account must be the hub's owner.
 - **Re-login asked**: the cloud rejected the saved session. Enter the password, plus the emailed code if asked.
-- **Diagnostics**: Settings → Devices & services → Tapo Remote → ⋮ → **Download diagnostics**. Credentials, session
+- **Diagnostics**: Settings → Devices & services → Remote Tapo Hub → ⋮ → **Download diagnostics**. Credentials, session
   state, selected sensor IDs and device names are removed, but readings remain; check the file before posting it.
 
 ## Credits

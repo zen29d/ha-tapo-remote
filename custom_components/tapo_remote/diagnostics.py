@@ -1,4 +1,4 @@
-"""Diagnostics download (Settings → Devices & services → Tapo Remote → ⋮ → Download diagnostics)."""
+"""Diagnostics download for Remote Tapo Hub."""
 from __future__ import annotations
 
 from typing import Any
