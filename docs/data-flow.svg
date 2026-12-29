@@ -1,61 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
   <title id="title">Tapo Remote trust and data flow</title>
-  <desc id="desc">Home Assistant sends credentials and optional MFA to the TP-Link account API, stores the resulting session in its config entry, then reads device metadata and shadow state from the IoT app server. The remote hub reports sensor state to TP-Link cloud. The integration does not connect directly to the hub.</desc>
+  <desc id="desc">Home Assistant loads credentials and session state from its config entry. The integration authenticates with the TP-Link account API, then reads device metadata and shadow state from the IoT app server. Entities receive the selected state. The remote hub reports to TP-Link cloud and has no direct connection to Home Assistant.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
     <style>
-      .bg{fill:#0d1117}.zone{fill:#161b22;stroke:#30363d;stroke-width:2}.node{fill:#1c2530;stroke:#58a6ff;stroke-width:2}.cloud{fill:#20251f;stroke:#3fb950;stroke-width:2}.device{fill:#2b2418;stroke:#d29922;stroke-width:2}.title{fill:#f0f6fc;font:700 25px system-ui,sans-serif}.zone-title{fill:#8b949e;font:700 15px system-ui,sans-serif;letter-spacing:1.4px}.label{fill:#f0f6fc;font:600 18px system-ui,sans-serif}.small{fill:#b1bac4;font:15px system-ui,sans-serif}.edge{fill:none;stroke:#58a6ff;stroke-width:3;marker-end:url(#arrow)}.edge-back{fill:none;stroke:#3fb950;stroke-width:3;marker-end:url(#arrow)}.edge-device{fill:none;stroke:#d29922;stroke-width:3;marker-end:url(#arrow)}.edge-label{fill:#f0f6fc;font:600 14px system-ui,sans-serif}.boundary{stroke:#f85149;stroke-width:2;stroke-dasharray:9 8}.boundary-label{fill:#f85149;font:700 14px system-ui,sans-serif}
+      .bg{fill:#0d1117}.zone{fill:#161b22;stroke:#30363d;stroke-width:2}.node{fill:#1c2530;stroke:#58a6ff;stroke-width:2}.cloud{fill:#20251f;stroke:#3fb950;stroke-width:2}.device{fill:#2b2418;stroke:#d29922;stroke-width:2}.title{fill:#f0f6fc;font:700 25px system-ui,sans-serif}.zone-title{fill:#8b949e;font:700 15px system-ui,sans-serif;letter-spacing:1.4px}.label{fill:#f0f6fc;font:600 18px system-ui,sans-serif}.small{fill:#b1bac4;font:15px system-ui,sans-serif}.edge-out{fill:none;stroke:#58a6ff;stroke-width:3;marker-end:url(#arrow-blue)}.edge-in{fill:none;stroke:#3fb950;stroke-width:3;marker-end:url(#arrow-green)}.edge-local{fill:none;stroke:#8b949e;stroke-width:2.5;marker-start:url(#arrow-blue);marker-end:url(#arrow-blue)}.edge-device{fill:none;stroke:#d29922;stroke-width:3;marker-end:url(#arrow-green)}.edge-label{fill:#f0f6fc;font:600 14px system-ui,sans-serif}.boundary{stroke:#f85149;stroke-width:2;stroke-dasharray:9 8}.boundary-label{fill:#f85149;font:700 14px system-ui,sans-serif}.no-route{fill:#f85149;font:600 14px system-ui,sans-serif}
     </style>
   </defs>
-  <rect class="bg" width="1400" height="680" rx="18"/>
+  <rect class="bg" width="1400" height="760" rx="18"/>
   <text class="title" x="55" y="52">Tapo Remote: trust and data flow</text>
 
-  <rect class="zone" x="45" y="90" width="480" height="535" rx="16"/>
+  <rect class="zone" x="40" y="90" width="535" height="620" rx="16"/>
   <text class="zone-title" x="70" y="125">HOME ASSISTANT HOST</text>
-  <rect class="node" x="90" y="170" width="390" height="105" rx="12"/>
-  <text class="label" x="285" y="207" text-anchor="middle">Tapo Remote integration</text>
-  <text class="small" x="285" y="236" text-anchor="middle">Login, sensor selection, 1–60 min polling</text>
-  <text class="small" x="285" y="258" text-anchor="middle">Read-only after authentication</text>
+  <rect class="node" x="85" y="160" width="445" height="110" rx="12"/>
+  <text class="label" x="307" y="197" text-anchor="middle">Tapo Remote integration</text>
+  <text class="small" x="307" y="226" text-anchor="middle">Authentication, sensor selection and polling</text>
+  <text class="small" x="307" y="249" text-anchor="middle">Read-only device operations after login</text>
 
-  <rect class="node" x="90" y="345" width="390" height="120" rx="12"/>
-  <text class="label" x="285" y="383" text-anchor="middle">Home Assistant config entry</text>
-  <text class="small" x="285" y="412" text-anchor="middle">Email + password + selected sensor IDs</text>
-  <text class="small" x="285" y="435" text-anchor="middle">Terminal ID + access/refresh tokens + cloud hosts</text>
+  <rect class="node" x="85" y="430" width="215" height="150" rx="12"/>
+  <text class="label" x="192" y="466" text-anchor="middle">Config entry</text>
+  <text class="small" x="192" y="494" text-anchor="middle">Email + password</text>
+  <text class="small" x="192" y="517" text-anchor="middle">Selected sensor IDs</text>
+  <text class="small" x="192" y="540" text-anchor="middle">Terminal ID + tokens</text>
+  <text class="small" x="192" y="563" text-anchor="middle">Cloud host URLs</text>
 
-  <rect class="node" x="90" y="520" width="390" height="70" rx="12"/>
-  <text class="label" x="285" y="550" text-anchor="middle">Sensor and binary-sensor entities</text>
-  <text class="small" x="285" y="574" text-anchor="middle">State becomes unavailable when cloud says offline</text>
+  <rect class="node" x="325" y="430" width="205" height="150" rx="12"/>
+  <text class="label" x="427" y="466" text-anchor="middle">HA entities</text>
+  <text class="small" x="427" y="494" text-anchor="middle">Temperature · humidity</text>
+  <text class="small" x="427" y="517" text-anchor="middle">Motion · contact · leak</text>
+  <text class="small" x="427" y="540" text-anchor="middle">Battery · connectivity</text>
+  <text class="small" x="427" y="563" text-anchor="middle">Unavailable if cloud offline</text>
 
-  <line class="boundary" x1="565" y1="90" x2="565" y2="625"/>
-  <text class="boundary-label" x="585" y="115">EXTERNAL TRUST BOUNDARY · TLS</text>
+  <path class="edge-local" d="M192 430 V335 H245 V270"/>
+  <text class="edge-label" x="85" y="347">Load credentials; persist refreshed session</text>
+  <path class="edge-out" d="M427 270 V430"/>
+  <text class="edge-label" x="442" y="354">Publish selected state</text>
 
-  <rect class="zone" x="610" y="90" width="745" height="535" rx="16"/>
-  <text class="zone-title" x="635" y="150">TP-LINK CLOUD</text>
-  <rect class="cloud" x="655" y="185" width="300" height="115" rx="12"/>
-  <text class="label" x="805" y="220" text-anchor="middle">Account API</text>
-  <text class="small" x="805" y="248" text-anchor="middle">Login · MFA · token refresh</text>
-  <text class="small" x="805" y="271" text-anchor="middle">POST /api/v2/account/…</text>
+  <line class="boundary" x1="620" y1="90" x2="620" y2="710"/>
+  <text class="boundary-label" x="640" y="115">EXTERNAL TRUST BOUNDARY · TLS</text>
 
-  <rect class="cloud" x="1010" y="185" width="300" height="115" rx="12"/>
-  <text class="label" x="1160" y="220" text-anchor="middle">IoT app server</text>
-  <text class="small" x="1160" y="248" text-anchor="middle">GET /v1/things</text>
-  <text class="small" x="1160" y="271" text-anchor="middle">GET /v1/things/shadows</text>
+  <rect class="zone" x="665" y="90" width="695" height="620" rx="16"/>
+  <text class="zone-title" x="695" y="150">TP-LINK CLOUD</text>
+  <rect class="cloud" x="750" y="160" width="520" height="110" rx="12"/>
+  <text class="label" x="1010" y="196" text-anchor="middle">Account API</text>
+  <text class="small" x="1010" y="225" text-anchor="middle">POST login · optional MFA · token refresh</text>
+  <text class="small" x="1010" y="248" text-anchor="middle">Returns access and refresh tokens</text>
 
-  <rect class="device" x="825" y="430" width="315" height="110" rx="12"/>
-  <text class="label" x="982" y="466" text-anchor="middle">Remote site</text>
-  <text class="small" x="982" y="495" text-anchor="middle">H100/H200 hub + child sensors</text>
-  <text class="small" x="982" y="518" text-anchor="middle">No direct Home Assistant connection</text>
+  <rect class="cloud" x="750" y="365" width="520" height="110" rx="12"/>
+  <text class="label" x="1010" y="401" text-anchor="middle">IoT app server</text>
+  <text class="small" x="1010" y="430" text-anchor="middle">GET /v1/things · device metadata</text>
+  <text class="small" x="1010" y="453" text-anchor="middle">GET /v1/things/shadows · last reported state</text>
 
-  <path class="edge" d="M480 205 H655"/>
-  <text class="edge-label" x="550" y="194">Credentials + MFA</text>
-  <path class="edge-back" d="M655 265 H480"/>
-  <text class="edge-label" x="526" y="290">Session state</text>
-  <path class="edge" d="M480 330 C700 330 770 330 1010 250"/>
-  <text class="edge-label" x="735" y="322">Token + GET requests</text>
-  <path class="edge-back" d="M1010 290 C790 365 700 385 480 385"/>
-  <text class="edge-label" x="690" y="390">Metadata + shadow state</text>
-  <path class="edge-device" d="M982 430 V330 C982 315 1040 310 1080 300"/>
-  <text class="edge-label" x="1000" y="395">Device reports state</text>
-  <path class="edge" d="M285 275 V345"/>
-  <path class="edge" d="M285 465 V520"/>
+  <rect class="device" x="850" y="575" width="320" height="100" rx="12"/>
+  <text class="label" x="1010" y="610" text-anchor="middle">Remote site</text>
+  <text class="small" x="1010" y="638" text-anchor="middle">H100/H200 hub + child sensors</text>
+  <text class="small" x="1010" y="660" text-anchor="middle">No direct Home Assistant connection</text>
+
+  <path class="edge-out" d="M530 190 H750"/>
+  <text class="edge-label" x="555" y="180">Email + password + optional MFA</text>
+  <path class="edge-in" d="M750 245 H530"/>
+  <text class="edge-label" x="560" y="267">Session tokens</text>
+
+  <path class="edge-out" d="M530 255 C645 285 655 405 750 405"/>
+  <text class="edge-label" x="574" y="324">Access token + GET requests</text>
+  <path class="edge-in" d="M750 455 C650 505 625 310 530 270"/>
+  <text class="edge-label" x="575" y="492">Metadata + shadow state</text>
+
+  <path class="edge-device" d="M1010 575 V475"/>
+  <text class="edge-label" x="1027" y="535">Hub reports state to cloud</text>
+  <text class="no-route" x="675" y="685">No Home Assistant → remote hub network path</text>
 </svg>
