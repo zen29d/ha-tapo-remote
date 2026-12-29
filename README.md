@@ -23,6 +23,9 @@ Every sensor you choose becomes a **device** in Home Assistant, with:
 
 When the Tapo cloud marks a sensor offline, its readings become **unavailable** (no stale values).
 
+The protocol investigation behind this integration is documented in
+[Reading a Remote Tapo Hub Through Its Cloud API](https://binarypanda.me/posts/remote-tapo-hub-home-assistant/).
+
 ## Install
 
 ### HACS
@@ -56,6 +59,28 @@ reported state** from TP-Link's IoT app server, which is the same data the Tapo 
   TP-Link. The session token is reused and refreshed, so it doesn't log in again on every poll.
 - TP-Link may email you a "new login" notice the first time. Your Tapo app stays logged in.
 
+## Trust and data flow
+
+![Tapo Remote trust and data flow](docs/data-flow.svg)
+
+The integration crosses one external trust boundary: Home Assistant sends account requests and read-only state
+requests to TP-Link's cloud over TLS. It does not connect directly to the remote hub.
+
+| Data | Destination or storage | Why |
+| --- | --- | --- |
+| Email, password and optional MFA code | TP-Link account API | Establish the Tapo session |
+| Email, password, terminal ID and session tokens | Home Assistant config entry | Reuse and refresh the session after restart |
+| Selected sensor IDs | Home Assistant config entry | Decide which devices to create |
+| Device metadata and shadow state | Home Assistant entity state | Publish the selected readings |
+
+The integration does not add its own encryption to Home Assistant's config storage. Protect the Home Assistant
+configuration directory and backups as credential-bearing data. The app access key and signing key in `api.py`
+identify the Tapo Android client; they are not the user's account credentials.
+
+Downloaded diagnostics exclude the email, password, session state, selected sensor IDs and device names. They include
+model, device type, firmware, online state, and only the sensor fields the integration consumes. Review a diagnostics
+file before sharing it because temperature, humidity, motion, contact and leak state can still reveal activity.
+
 ## Limitations
 
 - **Unofficial API.** TP-Link doesn't document it and may change it at any time. If that happens, the
@@ -68,8 +93,8 @@ reported state** from TP-Link's IoT app server, which is the same data the Tapo 
 
 - **"Wrong email/password"**: use the Tapo app login (TP-Link ID). The account must be the hub's owner.
 - **Re-login asked**: the cloud rejected the saved session. Enter the password, plus the emailed code if asked.
-- **Diagnostics**: Settings → Devices & services → Tapo Remote → ⋮ → **Download diagnostics**. The login and device
-  names are removed, but check the file before posting it.
+- **Diagnostics**: Settings → Devices & services → Tapo Remote → ⋮ → **Download diagnostics**. Credentials, session
+  state, selected sensor IDs and device names are removed, but readings remain; check the file before posting it.
 
 ## Credits
 
