@@ -61,7 +61,7 @@ reported state** from TP-Link's IoT app server, which is the same data the Tapo 
 
 ## Trust and data flow
 
-![Remote Tapo Hub trust and data flow](docs/data-flow.svg)
+![Remote Tapo Hub trust and data flow](docs/data-flow.png)
 
 The integration crosses one external trust boundary: Home Assistant sends account requests and read-only state
 requests to TP-Link's cloud over TLS. It does not connect directly to the remote hub.
